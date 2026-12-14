@@ -293,10 +293,9 @@ footer{
 .external-embed{
   padding: 0 var(--space-block);
 }
+/* サイズと枠線は iframe の属性/inline style 側で指定している。
+   CSSが古いキャッシュでも既定の300x150pxに潰れないようにするため。 */
 .external-embed iframe{
-  width: 95%;
-  height: 650px;
-  border: 1px solid #ccc;
   display: block;
 }
 
