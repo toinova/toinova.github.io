@@ -340,7 +340,6 @@ footer{
   font-size: 0.82rem;
   color: #777;
 }
-.external-embed__status--error{ color: #333; }
 
 @media (max-width: 768px){
   .external-embed__card{ max-width: 100%; padding: 14px 16px; }

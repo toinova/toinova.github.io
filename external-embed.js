@@ -14,28 +14,14 @@
 (function () {
   'use strict';
 
-  /*
-   * これを過ぎても読み込みが終わらなければ案内を出す。
-   * 注意: 相手サイトが到達不能な場合、Chrome は十数秒後に自前のエラーページを
-   * frame 内に描画し、それも load イベントを発火させる。エラーページは不透明
-   * オリジンなので「本当に読み込めた」のか「エラーページが出た」のかを
-   * JavaScript から区別する手段がない。そのため、先にタイムアウトが成立したら
-   * その後の load では案内を消さない（settled フラグ）。
-   */
-  var TIMEOUT_MS = 15000;
-
   var TEXT = {
     ja: {
       load:    'ページ内で読み込む',
-      loading: '読み込み中…（相手サイトの応答を待っています）',
-      error:   '読み込みに時間がかかっています。',
-      retry:   '再試行'
+      loading: '読み込み中…'
     },
     en: {
       load:    'Load in page',
-      loading: 'Loading… (waiting for the external site)',
-      error:   'This is taking a while.',
-      retry:   'Retry'
+      loading: 'Loading…'
     }
   };
 
@@ -114,35 +100,10 @@
     status.className = 'external-embed__status';
     status.textContent = t('loading');
 
-    /* 案内は frame の上に置く。読み込めない場合、650px の空白の下に
-       メッセージがあると気づけないため。 */
     box.appendChild(status);
     box.appendChild(frame);
 
-    var settled = false;
-
-    var timer = setTimeout(function () {
-      settled = true;
-      status.className = 'external-embed__status external-embed__status--error';
-      status.textContent = '';
-
-      var msg = document.createElement('span');
-      msg.textContent = t('error') + ' ';
-      status.appendChild(msg);
-
-      var retry = document.createElement('button');
-      retry.type = 'button';
-      retry.className = 'external-embed__load';
-      retry.style.marginLeft = '10px';
-      retry.textContent = t('retry');
-      retry.addEventListener('click', function () { showFrame(box); });
-      status.appendChild(retry);
-    }, TIMEOUT_MS);
-
     frame.addEventListener('load', function () {
-      /* タイムアウト後に届いた load は、エラーページの可能性があるので信用しない */
-      if (settled) return;
-      clearTimeout(timer);
       status.remove();
     });
   }
