@@ -27,16 +27,14 @@
   var TEXT = {
     ja: {
       load:    'ページ内で読み込む',
-      open:    '別タブで開く ↗',
       loading: '読み込み中…（相手サイトの応答を待っています）',
-      error:   '読み込みに時間がかかっています。表示されない場合は別タブでご覧ください。',
+      error:   '読み込みに時間がかかっています。',
       retry:   '再試行'
     },
     en: {
       load:    'Load in page',
-      open:    'Open in a new tab ↗',
       loading: 'Loading… (waiting for the external site)',
-      error:   'This is taking a while. If nothing appears, please open it in a new tab.',
+      error:   'This is taking a while.',
       retry:   'Retry'
     }
   };
@@ -96,20 +94,8 @@
     button.textContent = t('load');
     button.addEventListener('click', function () { showFrame(box); });
     actions.appendChild(button);
-
-    actions.appendChild(openLink(src));
     card.appendChild(actions);
     box.appendChild(card);
-  }
-
-  function openLink(src) {
-    var a = document.createElement('a');
-    a.className = 'external-embed__open';
-    a.href = src;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = t('open');
-    return a;
   }
 
   function showFrame(box) {
@@ -143,7 +129,6 @@
       var msg = document.createElement('span');
       msg.textContent = t('error') + ' ';
       status.appendChild(msg);
-      status.appendChild(openLink(src));
 
       var retry = document.createElement('button');
       retry.type = 'button';
