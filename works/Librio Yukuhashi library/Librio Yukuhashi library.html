@@ -104,18 +104,11 @@ This project sought to create a piece of architecture that could only exist in t
     <img src="img2.jpg" alt="img2">
     </div>
 
-    <div style="margin-top: 20px;">
-      <iframe
-        src="https://www.designverse.com.cn/en/article/space/18165"
-        width="95%"
-        height="650"
-        style="border: 1px solid #ccc;"
-        title="website"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-        referrerpolicy="no-referrer"
-        loading="lazy">
-      </iframe>
-    </div>
+    <div class="external-embed"
+         data-src="https://www.designverse.com.cn/en/article/space/18165"
+         data-host="www.designverse.com.cn"
+         data-ja="designverse による紹介記事（英文）"
+         data-en="Feature article on designverse"></div>
 
   </main>
   <footer>
@@ -128,6 +121,7 @@ This project sought to create a piece of architecture that could only exist in t
 <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
 <script src="https://unpkg.com/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"></script>
 <script src="../../masonry-init.js"></script>
+<script src="../../external-embed.js" defer></script>
 
 </body>
 </html>
